@@ -26,7 +26,7 @@ What the same table does show, read after the measurement:
 
 ### What the shared commits were about (added after the measurement)
 
-For Saleor, every shared commit was read (subject, description, file list) and put in one of two groups in `results/saleor-shared-commits.csv`: `rule` when it is about how discounts work in a checkout or order (or how stock is allocated to an order), and `other` for everything else, such as typing, lint, dependency updates, replicas and API filters. One reader did this, so treat it as a rough split.
+For Saleor, the subject of every shared commit was read, plus the description and file list of 17 unclear ones, and each commit was put in one of two groups in `results/saleor-shared-commits.csv`: `rule` when it is about how discounts work in a checkout or order (or how stock is allocated to an order), and `other` for everything else, such as typing, lint, dependency updates, replicas and API filters. One reader did this, so treat it as a rough split.
 
 | pair | shared commits | about a rule between the two | other |
 | --- | ---: | ---: | ---: |
