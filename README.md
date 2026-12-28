@@ -15,6 +15,26 @@ Both shares have the same target, so an order area that changes often raises bot
 
 Saleor was looked at before this rule was written (with a different script), so it is reported but not counted. The statement is used only if it holds in at least 4 of the other 5 repositories in the main setting (single commits, at most 30 files). The other settings (10 and 100 files, first-parent history) check whether the choice of setting decides the answer.
 
+## Result: the rule was not met
+
+Run [52297410447](https://github.com/linto-dev-lab/commerce-change-coupling/actions/runs/52297410447), tables in `results/52297410447/summary.md`. In the main setting the statement holds in 3 of the 5 counted repositories (Medusa, Shopware, Bagisto) and not in Sylius and Magento. The rule asked for 4, so **the general statement is not used**. With first-parent history it holds in 4 of 5, so the answer also depends on what is counted as one change.
+
+What the same table does show, read after the measurement:
+
+- The share of discount commits that also touch order code ranges from 11% to 47%. The same two areas are cut very differently from system to system.
+- The share of discount commits that also touch warehouse code is between 1% and 8% in all six.
+
+### What the shared commits were about (added after the measurement)
+
+For Saleor, every shared commit was read (subject, description, file list) and put in one of two groups in `results/saleor-shared-commits.csv`: `rule` when it is about how discounts work in a checkout or order (or how stock is allocated to an order), and `other` for everything else, such as typing, lint, dependency updates, replicas and API filters. One reader did this, so treat it as a rough split.
+
+| pair | shared commits | about a rule between the two | other |
+| --- | ---: | ---: | ---: |
+| discount and order | 51 | 25 | 26 |
+| warehouse and order | 13 | 3 | 10 |
+
+So a high share alone is not a reason to merge two areas. Read the commits first.
+
 ## How files are assigned
 
 One file belongs to at most one area, decided by the words in its directory names (`measure.py`). A promotion word anywhere in the path makes it promotion, then a warehouse word makes it warehouse, and otherwise the deepest order or catalog word decides. So `Promotion/Cart/…` is promotion only, which keeps the folder layout from creating the link. Tests, migrations, translations, documents and front ends are not counted. Merge commits are not counted in the main setting.
