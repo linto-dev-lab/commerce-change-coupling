@@ -1,0 +1,6 @@
+saleor saleor/saleor main 30e96205b5ec2045a8f298aea62f831a296eecfe
+medusa medusajs/medusa develop 4b25d0d179e4f0cef889d56125e8e9b1b4649cdf
+sylius Sylius/Sylius 2.3 f7e0884f1bb149ea4e3a84097ec377acbb4bad22
+shopware shopware/shopware trunk 0a1db46635fb8b5abeb185c4b654d16a7e053bb2
+magento magento/magento2 2.4-develop 8a698c4f04050078bc73ee03877dc550e8522191
+bagisto bagisto/bagisto 2.5 4be81120c8b133a7732ff1cf1f28c74ea7b8d7e3
